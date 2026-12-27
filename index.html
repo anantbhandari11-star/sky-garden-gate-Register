@@ -148,7 +148,7 @@ function ic(n){const s=document.createElementNS('http://www.w3.org/2000/svg','sv
 function bi(t){const m=String(t).match(/^(.*?) *([(][^()]*[)])$/);return m?[m[1]+' ',el('small',null,m[2])]:[String(t)]}
 let mt;function say(t,er){const m=$('#msg'),d=el('div');d.append(...bi(t));m.replaceChildren(ic(er?'er':'ok'),d);m.className=er?'er':'ok';m.hidden=false;clearTimeout(mt);mt=setTimeout(()=>m.hidden=true,er?6000:2500)}
 function fail(e){const t=String(e&&e.message||e);
- if(/BLOCKED/.test(t))stop('This phone is blocked. Please contact the society office. (यह फ़ोन बंद किया गया है)');
+ if(/BLOCKED/.test(t))stop('This phone is blocked. Access is given only to selected people. Please contact the maker, Mr. Anant. (यह फ़ोन बंद किया गया है। ऐप सिर्फ़ चुने हुए लोगों के लिए है। कृपया इसे बनाने वाले श्री अनंत से संपर्क करें।)');
  else if(/PENDING/.test(t))stop('Waiting for approval. Press refresh after some time. (मंज़ूरी का इंतज़ार है, थोड़ी देर बाद रीफ़्रेश दबाएँ)');
  else if(/DEVICE/.test(t))load(1,1);
  else if(/LOCKED/.test(t)){askPin();say('Too many wrong PINs. Try after 10 minutes. (10 मिनट बाद कोशिश करें।)',1)}
