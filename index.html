@@ -124,6 +124,7 @@ nav [aria-current=page] .p{background:var(--tint)}
 </section>
 <section id="v-in" hidden></section>
 <section id="v-day" hidden></section>
+<p style="text-align:center;color:var(--mute);font-size:13.5px;padding:6px 20px">This phone's model and opening time are recorded for security. (सुरक्षा के लिए इस फ़ोन का मॉडल और समय दर्ज होता है)</p>
 </main>
 <div class="foot"><div class="act" id="act"><button class="main" id="save"></button></div>
 <nav><button data-v="new"><span class="p"><svg><use href="#i-new"/></svg></span>New Entry<small>(नई एंट्री)</small></button><button data-v="in"><span class="p"><svg><use href="#i-house"/></svg><span id="cnt"></span></span>Inside<small>(अंदर हैं)</small></button><button data-v="day"><span class="p"><svg><use href="#i-list"/></svg></span>Today<small>(आज की लिस्ट)</small></button></nav></div>
@@ -193,6 +194,15 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{show(b.dataset
 $('#ref').onclick=()=>{if(key)load()};
 async function load(quiet){$('#ref').classList.add('go');try{draw(await call('getState',pin));try{localStorage.setItem('gatePin',pin)}catch(e){}if(!quiet&&started)say('List updated (लिस्ट ताज़ा है)')}catch(x){if(/\bPIN\b|LOCKED/.test(String(x&&x.message||x)))fail(x);else say('Could not load. Check internet and press Refresh. (इंटरनेट देखकर रीफ़्रेश दबाएँ।)',1)}started=true;$('#ref').classList.remove('go')}
 $('#pinbox').onsubmit=e=>{e.preventDefault();pin=$('#pin').value.trim();if(pin)load(1)};
+const logDevice=async()=>{let d='';try{d=localStorage.getItem('gateDevice')||''}catch(e){}
+ if(!d){d=newId().replace('V-','D-');try{localStorage.setItem('gateDevice',d)}catch(e){}}
+ const u=navigator.userAgent;let model='',os='';
+ try{const h=await navigator.userAgentData.getHighEntropyValues(['model','platformVersion']);model=h.model||'';os=h.platform+(h.platform==='Android'?' '+String(h.platformVersion).split('.')[0]:'')}catch(e){}
+ if(!os){const a=u.match(/Android ([0-9]+)[^;)]*;? ?([^;)]*)/),i=u.match(/iPhone|iPad/);os=a?'Android '+a[1]:i?'iOS':/Windows/.test(u)?'Windows':/Mac/.test(u)?'macOS':/Linux/.test(u)?'Linux':'Unknown';model=i?i[0]:a&&!/^(K|Mobile|Tablet|)$/.test(a[2].replace(/ Build.*/,''))?a[2].replace(/ Build.*/,''):''}
+ if(!model)model=/^(Android|iOS|Unknown)/.test(os)?'Not shown by browser':'Computer';
+ const b=[['SamsungBrowser','Samsung Internet'],['EdgA?[/]','Edge'],['OPR[/]','Opera'],['Firefox|FxiOS','Firefox'],['CriOS|Chrome','Chrome'],['Safari','Safari']].find(x=>new RegExp(x[0]).test(u));
+ try{await call('logAccess',{id:d,model,os,browser:b?b[1]:'Other'})}catch(e){}};
+if(typeof key==='undefined'||key)logDevice();
 shot();saveTxt('Save Entry (एंट्री करें)');show('new');if(key)load(1);else $('#wait').firstElementChild.replaceChildren(...bi('Please open the full link given to you (पूरा लिंक दोबारा खोलें)'));
 addEventListener('hashchange',()=>location.reload());
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&key&&started&&!busy&&!$('#app').hidden&&$('#v-new').hidden)load(1)});
