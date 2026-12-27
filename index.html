@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Sky Garden Gate</title>
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0e3b37">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Sky Garden Gate">
-<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest" id="mf">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <style>:root{--hero:url(hero.webp)}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;500;600;700&display=swap">
 <style>
@@ -109,6 +109,7 @@ nav [aria-current=page] .p{background:var(--tint)}
 <div id="msg" role="status" hidden></div>
 <div class="wrap" id="wait"><div class="card none">Opening… <small>(खुल रहा है)</small></div></div>
 <form id="pinbox" class="wrap" hidden><div class="card"><label class="t" for="pin">Enter PIN <small>(PIN डालें)</small></label><input id="pin" type="password" inputmode="numeric" autocomplete="off"><button class="main">Open <small>(खोलें)</small></button></div></form>
+<form id="linkbox" class="wrap" hidden><div class="card"><label class="t" for="lnk">Paste the full app link here <small>(ऐप का पूरा लिंक यहाँ पेस्ट करें)</small></label><input type="text" id="lnk" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="main" style="margin-top:14px">Open <small>(खोलें)</small></button><p style="color:var(--mute);font-size:14px;margin-top:12px">Needed only once on this phone. (इस फ़ोन पर सिर्फ़ एक बार करना है)</p></div></form>
 <form id="namebox" class="wrap" hidden><div class="card"><label class="t" for="who">Your name <small>(आपका नाम)</small></label><input type="text" id="who" autocomplete="name" autocapitalize="words" maxlength="40"><button class="main" style="margin-top:14px">Continue <small>(आगे बढ़ें)</small></button><p style="color:var(--mute);font-size:14px;margin-top:12px">Your name, this phone's model and the time are recorded for security. (सुरक्षा के लिए नाम, फ़ोन का मॉडल और समय दर्ज होता है)</p></div></form>
 <div id="app" hidden>
 <main class="wrap">
@@ -136,7 +137,8 @@ try{pin=localStorage.getItem('gatePin')||''}catch(e){}
 // The part of the guard's link after # says where the entries go. It is kept on the phone and is not in this public code.
 let key='';try{key=localStorage.getItem('gateKey')||''}catch(e){}
 {const h=location.hash.slice(1);if(/^[A-Za-z0-9_-]{40,120}$/.test(h)){key=h;try{localStorage.setItem('gateKey',h)}catch(e){}}}
-if(/iP(hone|ad|od)/.test(navigator.userAgent))$('#mf').remove();
+// iPhone keeps the whole link on the Home Screen only when the page has no manifest.
+if(!/iP(hone|ad|od)|Macintosh/.test(navigator.userAgent)){const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.append(l)}
 async function call(fn,...args){const c=new AbortController(),t=setTimeout(()=>c.abort(),60000);
  try{const r=await fetch('https://script.google.com/macros/s/'+key+'/exec',{method:'POST',body:JSON.stringify({fn,args}),credentials:'omit',signal:c.signal});
  const j=await r.json();if(j.err)throw new Error(j.err);return j.ok}finally{clearTimeout(t)}}
@@ -195,7 +197,7 @@ $('#save').onclick=async()=>{if(busy)return;busy=true;const b=$('#save');b.disab
  reset();draw(s);scrollTo(0,0);s.photoFailed?say('Entry saved, but photo was not. (फ़ोटो सेव नहीं हुई।)',1):say(name+': entry saved (एंट्री हो गई)')}
  catch(x){fail(x)}finally{busy=false;b.disabled=false;saveTxt('Save Entry (एंट्री करें)')}};
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{show(b.dataset.v);if(b.dataset.v!=='new')load(1)});
-$('#ref').onclick=()=>{if(key&&$('#namebox').hidden)load()};
+$('#ref').onclick=()=>{if(key&&$('#namebox').hidden&&$('#linkbox').hidden)load()};
 async function load(quiet,first){$('#ref').classList.add('go');try{draw(first?await call('openApp',auth(),await phone()):await call('getState',auth()));try{localStorage.setItem('gatePin',pin)}catch(e){}if(!quiet&&started)say('List updated (लिस्ट ताज़ा है)')}catch(x){if(/\bPIN\b|LOCKED|PENDING/.test(String(x&&x.message||x))||(!first&&/DEVICE/.test(String(x&&x.message||x))))fail(x);else say('Could not load. Check internet and press Refresh. (इंटरनेट देखकर रीफ़्रेश दबाएँ।)',1)}started=true;$('#ref').classList.remove('go')}
 $('#pinbox').onsubmit=e=>{e.preventDefault();pin=$('#pin').value.trim();if(pin)load(1)};
 let dev='',who='';try{dev=localStorage.getItem('gateDevice')||'';who=localStorage.getItem('gateName')||''}catch(e){}
@@ -211,7 +213,10 @@ function stop(t){['#app','#pinbox','#namebox'].forEach(q=>$(q).hidden=true);$('#
 function open1(){if(who)return load(1,1);$('#wait').hidden=true;$('#namebox').hidden=false}
 $('#namebox').onsubmit=e=>{e.preventDefault();const n=$('#who').value.trim();if(n.length<2){$('#who').classList.add('bad');return say('Enter your name (अपना नाम लिखें)',1)}
  who=n;try{localStorage.setItem('gateName',n)}catch(e){}stop('Opening… (खुल रहा है)');load(1,1)};
-shot();saveTxt('Save Entry (एंट्री करें)');show('new');if(key)open1();else $('#wait').firstElementChild.replaceChildren(...bi('Please open the full link given to you (पूरा लिंक दोबारा खोलें)'));
+shot();saveTxt('Save Entry (एंट्री करें)');show('new');if(key)open1();else{$('#wait').hidden=true;$('#linkbox').hidden=false}
+$('#linkbox').onsubmit=e=>{e.preventDefault();const m=$('#lnk').value.trim().match(/(?:^|#|[/]s[/])([A-Za-z0-9_-]{60,120})(?:[/]exec)?$/);
+ if(!m){$('#lnk').classList.add('bad');return say('Paste the full link, up to the end (पूरा लिंक आख़िर तक पेस्ट करें)',1)}
+ key=m[1];try{localStorage.setItem('gateKey',key)}catch(e){}$('#linkbox').hidden=true;stop('Opening… (खुल रहा है)');open1()};
 addEventListener('hashchange',()=>location.reload());
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&key&&started&&!busy&&!$('#app').hidden&&$('#v-new').hidden)load(1)});
 </script></body></html>
