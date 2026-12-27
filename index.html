@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Sky Garden Gate</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0e3b37">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Sky Garden Gate">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest" id="mf">
+<style>:root{--hero:url(hero.webp)}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;500;600;700&display=swap">
+<style>
+:root{--pine:#0e3b37;--ink:#14211f;--mute:#566664;--line:#d9e2e1;--edge:#7f8f8d;--bg:#eef3f3;--acc:#146356;--tint:#e2efec;--out:#a23a22}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{font:400 17px/1.4 Mukta,"Noto Sans Devanagari","Nirmala UI","Kohinoor Devanagari",system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;border:0;background:none;padding:0}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
+:focus-visible{outline:3px solid #2f7fd6;outline-offset:2px}
+small{font-size:14px;font-weight:400;color:var(--mute)}
+header{background:linear-gradient(180deg,#0e3b3700 0%,#0e3b374d 38%,#0e3b37eb 78%,#0e3b37 100%),var(--hero,none) center 18%/cover,var(--pine);color:#fff;position:relative;overflow:hidden}
+header .in{max-width:560px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 20px 42px;min-height:206px;display:flex;gap:16px;align-items:flex-end;justify-content:space-between;position:relative;z-index:1}
+h1{font:400 25px/1.2 Marcellus,Georgia,serif;text-shadow:0 1px 8px #0e3b3799;letter-spacing:.02em;overflow-wrap:anywhere;text-wrap:balance}
+#dt{font-size:15px;color:#c9dedb;margin-top:4px}
+#ref{width:46px;height:46px;border-radius:50%;background:#0e3b37b3;display:grid;place-items:center;flex:none}
+#ref.go svg{animation:r .8s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+#art{display:none;position:absolute;right:max(56px,calc(50% - 220px));bottom:0;width:190px;height:96px;color:#fff;opacity:.2;stroke-width:1.3}
+.wrap{max-width:560px;margin:-26px auto 0;padding:0 14px 176px;position:relative;z-index:2}
+.card{background:#fff;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 1px 2px #0e3b3714,0 6px 20px #0e3b370d}
+label.t,.t{display:block;font-weight:600;font-size:16px;margin:14px 0 5px}
+.card>.t:first-child,.two .t{margin-top:0}
+input[type=text],input[type=tel],input[type=password]{width:100%;height:52px;border:1.3px solid var(--edge);border-radius:12px;padding:0 13px;font-size:18px;font-weight:500;background:#fff;transition:border-color .15s,box-shadow .15s}
+input:not([type=file]):focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 3px #14635633}
+.bad,input.bad:not([type=file]){border-color:var(--out);box-shadow:0 0 0 2px var(--out)}
+#cam{position:absolute;opacity:0;width:1px;height:1px}
+#shot{display:flex;align-items:center;gap:14px;border-radius:14px;cursor:pointer;background:var(--tint);padding:12px}
+#cam:focus-visible+#shot{outline:3px solid #2f7fd6;outline-offset:2px}
+#pic{width:76px;height:76px;border-radius:12px;background:var(--acc);color:#fff;display:grid;place-items:center;overflow:hidden;flex:none}
+#pic svg{width:32px;height:32px}
+#pic img{width:100%;height:100%;object-fit:cover}
+#ptx{font-weight:600;font-size:19px;line-height:1.3}
+#ptx small{display:block;font-size:15px}
+.two{display:grid;grid-template-columns:112px 1fr;gap:12px;margin-top:14px}
+.two.b{grid-template-columns:148px 1fr;margin-top:0}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-radius:14px}
+.chips button{min-height:88px;border-radius:14px;border:1.3px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 2px;line-height:1.2;font-weight:600;font-size:16px;transition:background .15s,border-color .15s}
+.chips svg{color:var(--acc);margin-bottom:5px}
+.chips small{font-size:13.5px;margin-top:1px}
+.chips [aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.chips [aria-pressed=true] svg,.chips [aria-pressed=true] small{color:#fff}
+.step{display:flex;align-items:center;justify-content:space-between;height:52px;border:1.3px solid var(--edge);border-radius:12px;padding:0 3px}
+.step button{width:46px;height:46px;display:grid;place-items:center;color:var(--acc)}
+.step b{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.foot{position:fixed;left:0;right:0;bottom:0;background:#fff;z-index:3;box-shadow:0 -1px 0 var(--line),0 -8px 24px #0e3b3712;padding-bottom:env(safe-area-inset-bottom)}
+.foot>*{max-width:560px;margin:0 auto}
+.act{padding:10px 14px 4px}
+.main{width:100%;min-height:56px;border-radius:14px;background:var(--acc);color:#fff;font-weight:600;font-size:19px;transition:transform .1s,background .15s}
+.main small{color:#d5e8e4;font-size:15px}
+.main:active{transform:scale(.985);background:var(--pine)}
+.main:disabled{background:#5c7d78}
+nav{display:grid;grid-template-columns:repeat(3,1fr)}
+nav button{min-height:68px;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14.5px;font-weight:500;line-height:1.2}
+nav small{font-size:12.5px;color:inherit}
+nav .p{position:relative;padding:3px 18px;border-radius:99px;margin-bottom:2px;transition:background .2s}
+nav .p svg{width:22px;height:22px}
+nav [aria-current=page]{color:var(--acc);font-weight:700}
+nav [aria-current=page] .p{background:var(--tint)}
+#cnt{position:absolute;top:-3px;left:calc(50% + 6px);min-width:19px;height:19px;border-radius:10px;padding:0 5px;background:var(--out);color:#fff;font-size:12.5px;font-weight:700;line-height:19px;text-align:center}
+.row{background:#fff;border-radius:18px;padding:14px;margin-bottom:10px;display:flex;gap:12px;align-items:center;box-shadow:0 1px 2px #0e3b3714,0 6px 20px #0e3b370d}
+.av{width:46px;height:46px;border-radius:50%;background:var(--tint);color:var(--acc);font-weight:700;font-size:19px;display:grid;place-items:center;flex:none}
+.row .m{flex:1;min-width:0}
+.row h2{font-size:18px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.row p{color:var(--mute);font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.row p b{color:var(--ink);font-weight:600}
+.outb{min-height:48px;padding:4px 14px;border-radius:12px;border:1.3px solid var(--out);color:var(--out);font-weight:600;font-size:16px;line-height:1.15;text-align:center}
+.outb small{display:block;color:inherit;font-size:13px}
+.outb:disabled{opacity:.45}
+.st{font-size:14.5px;font-weight:600;text-align:right;line-height:1.2;color:var(--mute)}
+.st small{display:block;font-size:13px;color:inherit}
+.st.in{color:var(--acc)}
+.none{padding:44px 20px;text-align:center;font-weight:500}
+.none svg{width:40px;height:40px;margin:0 auto 10px;color:var(--acc)}
+.none small{display:block;font-size:15px}
+#msg{position:fixed;left:14px;right:14px;top:14px;max-width:532px;margin:0 auto;padding:14px 16px;border-radius:14px;color:#fff;font-weight:600;font-size:17px;line-height:1.3;z-index:5;box-shadow:0 10px 30px #0004;display:flex;gap:12px;align-items:center;animation:d .22s ease-out}
+@keyframes d{from{transform:translateY(-14px);opacity:0}}
+#msg small{color:inherit;font-size:15px;display:block}
+#msg.ok{background:var(--acc)}#msg.er{background:#8a2c18}
+#mc{float:right;font-weight:600}#mc.k{color:var(--acc)}#mc.w{color:var(--out)}
+#pinbox{max-width:400px}
+#pinbox .main{margin-top:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg hidden><defs>
+<symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.5h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.4"/></symbol>
+<symbol id="i-guest" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.3"/><path d="M3 19c0-3.3 2.700-5.500 6-5.500s6 2.200 6 5.500M16 5.200a3.200 3.200 0 0 1 0 5.700M17.500 14c2.200.7 3.500 2.500 3.500 5"/></symbol>
+<symbol id="i-delivery" viewBox="0 0 24 24"><path d="M12 3l8 4.200v9.600L12 21l-8-4.200V7.200zM4.200 7.300L12 11.500l7.800-4.200M12 11.500V21M8 5.100l8 4.300"/></symbol>
+<symbol id="i-cab" viewBox="0 0 24 24"><path d="M4 16.500v-4l2-5.500h12l2 5.500v4zM4 12.500h16M10 7V4.500h4V7"/><circle cx="7.500" cy="17.500" r="1.800"/><circle cx="16.500" cy="17.500" r="1.800"/></symbol>
+<symbol id="i-house" viewBox="0 0 24 24"><path d="M3.500 11.500L12 4l8.500 7.500M6 9.500V20h12V9.500M10 20v-5.500h4V20"/></symbol>
+<symbol id="i-repair" viewBox="0 0 24 24"><path d="M14.500 6.500a4.200 4.200 0 0 1 5.300-1.200l-2.800 2.800 1.900 1.900 2.700-2.700a4.200 4.200 0 0 1-5.700 5.100l-7.600 7.600a2 2 0 0 1-2.900-2.900l7.600-7.600a4.200 4.200 0 0 1 1.500-3z"/></symbol>
+<symbol id="i-other" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.300"/><circle cx="12" cy="12" r="1.300"/><circle cx="18" cy="12" r="1.300"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-new" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.500"/><path d="M3.500 20c0-3.800 2.900-6 6.500-6 1.300 0 2.500.3 3.500.8M18 14v6M15 17h6"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="2.500"/><path d="M8 2.500V6M16 2.500V6M8 11h8M8 15.500h5"/></symbol>
+<symbol id="i-ref" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.400-5.700M20 3.500V8h-4.500"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+<symbol id="i-er" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.500v5.500M12 16.300v.2"/></symbol>
+</defs></svg>
+<header><div class="in"><div><h1 id="soc">Gate Register</h1><p id="dt"></p></div><button id="ref" aria-label="Refresh (रीफ़्रेश)"><svg><use href="#i-ref"/></svg></button></div>
+<svg id="art" viewBox="0 0 190 96" aria-hidden="true"><path d="M20 96V52h40v44M60 96V26h46v70M106 96V44h42v52M148 96V64h28v32M60 44h46M60 62h46M60 80h46M20 68h40M20 84h40M106 60h42M106 78h42M148 80h28"/><path d="M24 52c0-7 7-7 7 0 0-10 10-10 10 0 0-7 8-7 8 0M66 26c0-8 8-8 8 0 0-13 13-13 13 0 0-8 9-8 9 0M112 44c0-7 7-7 7 0 0-11 11-11 11 0 0-7 8-7 8 0M152 64c0-7 8-7 8 0 0-8 9-8 9 0M66 44c0 6 5 6 5 0 0 9 6 9 6 0M120 60c0 6 5 6 5 0 0 9 6 9 6 0M30 68c0 6 5 6 5 0 0 8 6 8 6 0M86 62c0 6 5 6 5 0 0 9 6 9 6 0"/></svg></header>
+<div id="msg" role="status" hidden></div>
+<div class="wrap" id="wait"><div class="card none">Opening… <small>(खुल रहा है)</small></div></div>
+<form id="pinbox" class="wrap" hidden><div class="card"><label class="t" for="pin">Enter PIN <small>(PIN डालें)</small></label><input id="pin" type="password" inputmode="numeric" autocomplete="off"><button class="main">Open <small>(खोलें)</small></button></div></form>
+<div id="app" hidden>
+<main class="wrap">
+<section id="v-new">
+<div class="card">
+<input type="file" id="cam" accept="image/*" capture="environment" aria-label="Take Photo (फ़ोटो खींचें)"><label id="shot" for="cam"><span id="pic"></span><span id="ptx"></span></label>
+<label class="t" for="f-name">Name <small>(नाम)</small></label><input type="text" id="f-name" autocomplete="off" autocapitalize="words" maxlength="60">
+<div class="two"><div><label class="t" for="f-flat">Flat <small>(फ़्लैट)</small></label><input type="text" id="f-flat" autocomplete="off" autocapitalize="characters" maxlength="20"></div>
+<div><label class="t" for="f-mob">Mobile <small>(मोबाइल)</small> <small id="mc"></small></label><input type="tel" id="f-mob" inputmode="numeric" maxlength="20" autocomplete="off"></div></div>
+</div>
+<div class="card"><div class="t" id="pl">Purpose <small>(किस काम से)</small></div><div class="chips" id="purp" role="group" aria-labelledby="pl"></div><div id="oth" hidden><label class="t" for="f-oth">Type purpose <small>(काम लिखें)</small></label><input type="text" id="f-oth" autocomplete="off" autocapitalize="sentences" maxlength="60"></div></div>
+<div class="card two b"><div><div class="t">People <small>(कितने लोग)</small></div><div class="step"><button type="button" id="minus" aria-label="One less (एक कम)"><svg><use href="#i-minus"/></svg></button><b id="ppl" aria-live="polite">1</b><button type="button" id="plus" aria-label="One more (एक ज़्यादा)"><svg><use href="#i-plus"/></svg></button></div></div>
+<div><label class="t" for="f-veh">Vehicle <small>(गाड़ी नं.)</small></label><input type="text" id="f-veh" autocomplete="off" autocapitalize="characters" maxlength="20"></div></div>
+</section>
+<section id="v-in" hidden></section>
+<section id="v-day" hidden></section>
+</main>
+<div class="foot"><div class="act" id="act"><button class="main" id="save"></button></div>
+<nav><button data-v="new"><span class="p"><svg><use href="#i-new"/></svg></span>New Entry<small>(नई एंट्री)</small></button><button data-v="in"><span class="p"><svg><use href="#i-house"/></svg><span id="cnt"></span></span>Inside<small>(अंदर हैं)</small></button><button data-v="day"><span class="p"><svg><use href="#i-list"/></svg></span>Today<small>(आज की लिस्ट)</small></button></nav></div>
+</div><script>
+const $=q=>document.querySelector(q);
+let pin='',state={entries:[],settings:{}},photo='',purpose='',people=1,id='',busy=false,shotNo=0,shotJob=null,started=false;
+try{pin=localStorage.getItem('gatePin')||''}catch(e){}
+// The part of the guard's link after # says where the entries go. It is kept on the phone and is not in this public code.
+let key='';try{key=localStorage.getItem('gateKey')||''}catch(e){}
+{const h=location.hash.slice(1);if(/^[A-Za-z0-9_-]{40,120}$/.test(h)){key=h;try{localStorage.setItem('gateKey',h)}catch(e){}}}
+if(/iP(hone|ad|od)/.test(navigator.userAgent))$('#mf').remove();
+async function call(fn,...args){const c=new AbortController(),t=setTimeout(()=>c.abort(),60000);
+ try{const r=await fetch('https://script.google.com/macros/s/'+key+'/exec',{method:'POST',body:JSON.stringify({fn,args}),credentials:'omit',signal:c.signal});
+ const j=await r.json();if(j.err)throw new Error(j.err);return j.ok}finally{clearTimeout(t)}}
+const newId=()=>'V-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,6).toUpperCase().padEnd(4,'0');
+function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n}
+function ic(n){const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#i-'+n);s.append(u);return s}
+function bi(t){const m=String(t).match(/^(.*?) *([(][^()]*[)])$/);return m?[m[1]+' ',el('small',null,m[2])]:[String(t)]}
+let mt;function say(t,er){const m=$('#msg'),d=el('div');d.append(...bi(t));m.replaceChildren(ic(er?'er':'ok'),d);m.className=er?'er':'ok';m.hidden=false;clearTimeout(mt);mt=setTimeout(()=>m.hidden=true,er?6000:2500)}
+function fail(e){const t=String(e&&e.message||e);
+ if(/LOCKED/.test(t)){askPin();say('Too many wrong PINs. Try after 10 minutes. (10 मिनट बाद कोशिश करें।)',1)}
+ else if(/\bPIN\b/.test(t)){const had=pin;askPin();if(had)say('Wrong PIN. Try again. (PIN गलत है, दोबारा डालें।)',1)}
+ else say('Not saved. Check internet and press again. (सेव नहीं हुआ। इंटरनेट देखें और दोबारा दबाएँ।)',1)}
+function askPin(){$('#wait').hidden=true;$('#app').hidden=true;$('#pinbox').hidden=false;$('#pin').value=''}
+function show(v){['new','in','day'].forEach(k=>$('#v-'+k).hidden=k!==v);$('#act').hidden=v!=='new';
+ document.querySelectorAll('nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));scrollTo(0,0)}
+function shot(img,t){$('#pic').replaceChildren(img||ic('cam'));$('#ptx').replaceChildren(...bi(t||'Take Photo (फ़ोटो खींचें)'))}
+function row(e,withOut){const r=el('div','row'),d=el('div','m'),p=el('p');
+ p.append(el('b',null,'Flat '+e['Flat']),[' · '+e['Purpose'],e['People']>1?e['People']+' people':'',e['Vehicle No']].filter(Boolean).join(' · '));
+ d.append(el('h2',null,e['Name']),p,el('p',null,(e.today?'':e['Date']+', ')+'In '+e['In Time']+(e['Out Time']?' · Out '+e['Out Time']:'')));
+ r.append(el('div','av',([...String(e['Name'])][0]||'?').toUpperCase()),d);
+ if(withOut){const b=el('button','outb');b.append(...bi('Mark Out (बाहर गए)'));b.onclick=async()=>{b.disabled=true;try{draw(await call('markOut',pin,e['Entry ID']));say(e['Name']+' marked out (बाहर गए)')}catch(x){b.disabled=false;fail(x)}};r.append(b)}
+ else{const i=e['Status']==='Inside',s=el('div','st '+(i?'in':'ou'));s.append(...bi(i?'Inside (अंदर)':'Out (बाहर)'));r.append(s)}
+ return r}
+function none(i,t){const n=el('div','card none');n.append(ic(i),...bi(t));return n}
+function draw(s){state=s;$('#wait').hidden=true;$('#pinbox').hidden=true;$('#app').hidden=false;$('#soc').textContent=s.settings['Society Name']||'Gate Register';
+ $('#dt').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',timeZone:'Asia/Kolkata'});
+ const ins=s.entries.filter(e=>e['Status']==='Inside'),day=s.entries.filter(e=>e.today);
+ $('#cnt').textContent=ins.length;$('#cnt').hidden=!ins.length;
+ $('#v-in').replaceChildren(...(ins.length?ins.map(e=>row(e,1)):[none('house','No visitor inside now (अभी कोई अंदर नहीं है)')]));
+ $('#v-day').replaceChildren(...(day.length?day.map(e=>row(e)):[none('list','No entries today yet (आज कोई एंट्री नहीं हुई)')]));
+ const list=(s.settings['Purposes']||'Guest (मेहमान), Delivery (डिलीवरी), Cab (कैब), House Help (घर का काम), Repair (मरम्मत), Other (अन्य)').split(',').map(x=>x.trim()).filter(Boolean);
+ $('#purp').replaceChildren(...list.map(x=>{const b=el('button'),k=['guest','delivery','cab','house','repair'].find(q=>x.toLowerCase().includes(q))||'other';b.append(ic(k),...bi(x));b.type='button';b.setAttribute('aria-pressed',x===purpose);b.onclick=()=>{purpose=x;$('#purp').classList.remove('bad');[...$('#purp').children].forEach(c=>c.setAttribute('aria-pressed',c===b));oth();if(isOth())$('#f-oth').focus()};return b}))}
+function reset(){['name','flat','mob','veh','oth'].forEach(k=>{$('#f-'+k).value='';$('#f-'+k).classList.remove('bad')});photo='';purpose='';people=1;id='';shotNo++;$('#ppl').textContent=1;$('#cam').value='';mobCount();oth();shot();$('#shot').classList.remove('bad');[...$('#purp').children].forEach(c=>c.setAttribute('aria-pressed',false))}
+async function shrink(f){const u=URL.createObjectURL(f);try{const i=new Image();i.src=u;await i.decode();const k=Math.min(1,1000/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.72)}finally{URL.revokeObjectURL(u)}}
+$('#cam').onchange=e=>{const f=e.target.files[0];if(!f)return;const n=++shotNo;photo='';shot(null,'Preparing photo… (फ़ोटो तैयार हो रही है)');
+ shotJob=shrink(f).then(d=>{if(n!==shotNo)return;photo=d.split(',')[1];const i=new Image();i.src=d;i.alt='Visitor photo';shot(i,'Photo ready. Tap to change (बदलने के लिए दबाएँ)');$('#shot').classList.remove('bad')}).catch(()=>{if(n!==shotNo)return;shot();say('Photo did not open. Take it again. (दोबारा खींचें।)',1)})};
+$('#minus').onclick=()=>{people=Math.max(1,people-1);$('#ppl').textContent=people};
+$('#plus').onclick=()=>{people=Math.min(50,people+1);$('#ppl').textContent=people};
+['name','flat','mob'].forEach(k=>$('#f-'+k).oninput=e=>e.target.classList.remove('bad'));
+$('#f-oth').oninput=e=>e.target.classList.remove('bad');
+const isOth=()=>/^other/i.test(purpose),oth=()=>{$('#oth').hidden=!isOth()};
+function mobCount(){const n=$('#f-mob').value.length;$('#mc').textContent=n?n+'/10':'';$('#mc').className=n===10?'k':n?'w':''}
+$('#f-mob').addEventListener('input',e=>{let d=e.target.value.replace(/[^0-9]/g,'');if(d.length>10)d=d.replace(/^(91|0)/,'');e.target.value=d.slice(0,10);mobCount()});
+const saveTxt=t=>$('#save').replaceChildren(...bi(t));
+$('#save').onclick=async()=>{if(busy)return;busy=true;const b=$('#save');b.disabled=true;
+ try{await shotJob;
+ const v=k=>$('#f-'+k).value.trim();let mob=v('mob').replace(/\D/g,'');if(mob.length===12&&mob.startsWith('91'))mob=mob.slice(2);if(mob.length===11&&mob[0]==='0')mob=mob.slice(1);
+ const need=/^(yes|हाँ|हां)$/i.test(state.settings['Photo Required']||'');
+ const miss=[[need&&!photo,'#shot','Take a photo (फ़ोटो खींचें)'],[!v('name'),'#f-name','Enter name (नाम लिखें)'],[!v('flat'),'#f-flat','Enter flat number (फ़्लैट नंबर लिखें)'],[v('mob')&&mob.length!==10,'#f-mob','Mobile number must be 10 digits (10 अंक लिखें)'],[!purpose,'#purp','Choose purpose (काम चुनें)'],[isOth()&&!v('oth'),'#f-oth','Type the purpose (काम लिखें)']].filter(x=>x[0]);
+ if(miss.length){miss.forEach(x=>$(x[1]).classList.add('bad'));$(miss[0][1]).scrollIntoView({block:'center'});say(miss[0][2],1);return}
+ saveTxt('Saving… (सेव हो रहा है)');id=id||newId();const name=v('name');
+ const s=await call('addEntry',pin,{'Entry ID':id,'Name':name,'Mobile':mob,'Flat':v('flat').toUpperCase(),'Purpose':isOth()?'Other: '+v('oth'):purpose.replace(/ *[(].*$/,''),'People':String(people),'Vehicle No':v('veh').toUpperCase()},photo);
+ reset();draw(s);scrollTo(0,0);s.photoFailed?say('Entry saved, but photo was not. (फ़ोटो सेव नहीं हुई।)',1):say(name+': entry saved (एंट्री हो गई)')}
+ catch(x){fail(x)}finally{busy=false;b.disabled=false;saveTxt('Save Entry (एंट्री करें)')}};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{show(b.dataset.v);if(b.dataset.v!=='new')load(1)});
+$('#ref').onclick=()=>{if(key)load()};
+async function load(quiet){$('#ref').classList.add('go');try{draw(await call('getState',pin));try{localStorage.setItem('gatePin',pin)}catch(e){}if(!quiet&&started)say('List updated (लिस्ट ताज़ा है)')}catch(x){if(/\bPIN\b|LOCKED/.test(String(x&&x.message||x)))fail(x);else say('Could not load. Check internet and press Refresh. (इंटरनेट देखकर रीफ़्रेश दबाएँ।)',1)}started=true;$('#ref').classList.remove('go')}
+$('#pinbox').onsubmit=e=>{e.preventDefault();pin=$('#pin').value.trim();if(pin)load(1)};
+shot();saveTxt('Save Entry (एंट्री करें)');show('new');if(key)load(1);else $('#wait').firstElementChild.replaceChildren(...bi('Please open the full link given to you (पूरा लिंक दोबारा खोलें)'));
+addEventListener('hashchange',()=>location.reload());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&key&&started&&!busy&&!$('#app').hidden&&$('#v-new').hidden)load(1)});
+</script></body></html>
